@@ -1,118 +1,96 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 
-const LINES = [
-  "Initializing system...",
-  "Loading portfolio modules...",
-  "Decrypting profile data...",
-  "Access granted ✔",
-  "Welcome to Janethree Portfolio"
-];
+<!-- 🌈 HERO HEADER -->
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,100:302b63&height=220&section=header&text=Janethree%20Randisha%20Bandara&fontSize=38&fontColor=ffffff&animation=fadeIn" />
+</p>
 
-function TerminalIntro({ onFinish }) {
-  const [index, setIndex] = useState(0);
+---
 
-  useEffect(() => {
-    if (index >= LINES.length) {
-      const t = setTimeout(onFinish, 1000);
-      return () => clearTimeout(t);
-    }
+<!-- ✨ STYLISH WELCOME ANIMATION -->
+<p align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=24&pause=900&color=00F5FF,8A2BE2,FF00FF&center=true&vCenter=true&width=750&lines=Welcome+to+My+Digital+Portfolio;Aspiring+Software+Engineer;HND+IT+Undergraduate;Frontend+Developer;UI+%2F+Web+Designer;Building+Modern+Web+Experiences" />
+</p>
 
-    const t = setTimeout(() => setIndex((p) => p + 1), 650);
-    return () => clearTimeout(t);
-  }, [index, onFinish]);
+---
 
-  return (
-    <div className="h-screen bg-black text-green-400 font-mono p-6">
-      <h1 className="mb-4 text-sm">SYSTEM BOOT</h1>
+## 🧠 ABOUT ME
 
-      {LINES.slice(0, index).map((l, i) => (
-        <p key={i}>&gt; {l}</p>
-      ))}
+💻 Passionate HND IT Undergraduate  
+🚀 Focused on Software Development & Web Design  
+🌱 Always learning new technologies  
+🔥 Building real-world projects step by step  
 
-      <p className="animate-pulse">█</p>
-    </div>
-  );
-}
+---
 
-export default function Portfolio() {
-  const [start, setStart] = useState(false);
-  const [text, setText] = useState("");
+## 🌌 VISUAL STYLE
 
-  const subtitle = "Aspiring Software Developer | HND IT Undergraduate";
+<p align="center">
+  <img src="https://raw.githubusercontent.com/itskawsar/matrix-rain-animation/master/matrix.gif" width="650"/>
+</p>
 
-  useEffect(() => {
-    if (!start) return;
+---
 
-    let i = 0;
-    const t = setInterval(() => {
-      setText(subtitle.slice(0, i));
-      i++;
-      if (i > subtitle.length) clearInterval(t);
-    }, 60);
+## ⚙️ TECH STACK
 
-    return () => clearInterval(t);
-  }, [start]);
+<p align="center">
 
-  if (!start) return <TerminalIntro onFinish={() => setStart(true)} />;
+<img src="https://img.shields.io/badge/HTML5-orange?style=for-the-badge&logo=html5"/>
+<img src="https://img.shields.io/badge/CSS3-blue?style=for-the-badge&logo=css3"/>
+<img src="https://img.shields.io/badge/JavaScript-yellow?style=for-the-badge&logo=javascript"/>
+<img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react"/>
+<img src="https://img.shields.io/badge/Git-black?style=for-the-badge&logo=git"/>
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-purple-900 to-blue-900 text-white">
-      <div className="absolute w-72 h-72 bg-pink-500 blur-3xl opacity-30 rounded-full top-10 left-10" />
-      <div className="absolute w-72 h-72 bg-blue-500 blur-3xl opacity-30 rounded-full bottom-10 right-10" />
+</p>
 
-      <div className="relative z-10 flex flex-col items-center text-center px-6 py-20">
-        <motion.h1
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-6xl font-bold"
-        >
-          Janethree Randisha Bandara
-        </motion.h1>
+---
 
-        <p className="mt-4 text-lg text-gray-300 h-10">{text}</p>
+## 📊 GITHUB STATS
 
-        <p className="text-sm text-gray-400 mt-2">
-          Kandy, Sri Lanka | rr4482621@gmail.com | +94 743760776
-        </p>
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=YOUR_USERNAME&show_icons=true&theme=tokyonight&hide_border=true"/>
+</p>
 
-        <div className="mt-10 max-w-3xl bg-white/10 p-6 rounded-xl backdrop-blur">
-          <h2 className="font-semibold mb-2">Profile</h2>
-          <p className="text-gray-200">
-            HND IT undergraduate focused on web development and software engineering.
-            Passionate about learning new technologies and building real-world projects.
-          </p>
-        </div>
+<p align="center">
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=YOUR_USERNAME&theme=tokyonight&hide_border=true"/>
+</p>
 
-        <div className="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl">
-          {[
-            "HTML/CSS/JS",
-            "Frontend Dev",
-            "Problem Solving",
-            "Digital Marketing",
-            "Teamwork",
-            "Time Management"
-          ].map((s, i) => (
-            <div
-              key={i}
-              className="bg-white/10 p-4 rounded-lg hover:scale-105 transition"
-            >
-              {s}
-            </div>
-          ))}
-        </div>
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=YOUR_USERNAME&layout=compact&theme=tokyonight&hide_border=true"/>
+</p>
 
-        <div className="mt-10 max-w-3xl bg-white/10 p-6 rounded-xl backdrop-blur">
-          <h2 className="font-semibold mb-2">Education</h2>
-          <p>HND IT – ESOFT / SLIIT</p>
-          <p>Diploma in English – ESOFT</p>
-          <p>A/L & O/L – Mahamaya Girls' College</p>
-        </div>
+---
 
-        <p className="mt-10 text-gray-500 text-sm">
-          © 2026 Janethree Portfolio
-        </p>
-      </div>
-    </div>
-  );
-}
+## 🐍 CONTRIBUTION SNAKE
+
+<p align="center">
+  <img src="https://github.com/platane/snk/raw/output/github-contribution-grid-snake.svg"/>
+</p>
+
+---
+
+## 🚀 GOALS
+
+- Full Stack Developer  
+- React + Node.js Mastery  
+- SaaS Projects Development  
+- International Tech Career  
+
+---
+
+## 📫 CONTACT
+
+📧 Email: rr4482621@gmail.com  
+📞 Phone: +94 743760776  
+📍 Kandy, Sri Lanka  
+
+---
+
+## 💎 FOOTER
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00ffcc,100:000000&height=120&section=footer"/>
+</p>
+
+<p align="center">
+  🔥 Crafted with passion | Future Software Engineer 🔥
+</p>
